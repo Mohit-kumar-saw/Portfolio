@@ -2,6 +2,7 @@ import dentalClinic from "../image/dental-clinic.jpg";
 import gigSeva from "../image/gig-seva.jpg";
 import courtKutchery from "../image/court-kutchery.png";
 import apnaVyapar from "../image/apna-vyapar-pariwar.png";
+import hashType from "../image/hashtype.png";
 
 export const data = [
   {
@@ -53,5 +54,14 @@ export const data = [
     link: "https://dental-care-sand.vercel.app/",
     image: dentalClinic,
     category: "Client · Web",
+  },
+  {
+    id: "4",
+    name: "HashType",
+    description:
+      "Typing practice web app — timed tests, multiple modes, live WPM and accuracy stats, streak tracking, and a leaderboard to compete on keyboard speed.",
+    link: "https://hash-type-ogcq.vercel.app/typing",
+    image: hashType,
+    category: "Personal · Web",
   },
 ];
