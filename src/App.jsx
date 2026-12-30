@@ -1,4 +1,6 @@
 import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./App.css";
 import {
   AiFillInstagram,
@@ -7,12 +9,12 @@ import {
   AiFillHtml5,
 } from "react-icons/ai";
 import { DiNodejs } from "react-icons/di";
-import { FaRegPaperPlane, FaFigma } from "react-icons/fa6";
 import { FiMail } from "react-icons/fi";
 import { FaReact } from "react-icons/fa";
 import { BiLogoCss3, BiLogoJavascript } from "react-icons/bi";
 import { SiTailwindcss, SiMongodb } from "react-icons/si";
-import { data } from "./data/project";
+import { services, partners, reviews } from "./data/editorial";
+import "./editorial.css";
 import { SiSocketdotio } from "react-icons/si";
 import { SiRedux } from "react-icons/si";
 
@@ -27,6 +29,8 @@ const App = () => {
   const helloRef = useRef(null);
 
   useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
     const tl = gsap.timeline();
 
     tl.fromTo(
@@ -90,14 +94,18 @@ const App = () => {
     //   }
     // );
 
-    tl.set(navRef.current, { height: 0, bottom: 0 });
-    tl.to(navRef.current, { height: 100, duration: 1, ease: "power2.inOut" });
-
-    tl.fromTo(helloRef.current, { x: -200, opacity: 0 }, { x: 0, opacity: 1 });
+    if (helloRef.current) {
+      tl.fromTo(
+        helloRef.current,
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, ease: "power2.out" }
+      );
+    }
   }, []);
 
   useEffect(() => {
     var btn = document.getElementById("btn");
+    if (!btn) return;
 
     btn.addEventListener(
       "click",
@@ -137,7 +145,7 @@ const App = () => {
       },
       []
     );
-  });
+  }, []);
 
   const handleNavClick = (id) => {
     const element = document.getElementById(id);
@@ -153,132 +161,166 @@ const App = () => {
 
   return (
     <>
-      <div className="container">
-        <div className="nav">
-          <div ref={navRef} className="items">
-            <div className="logo flex-center">
-              <div className="logo-left">M</div>
-              <div className="logo-right">
-                <p className="first-txt">Mohit Kumar</p>
-                <p className="sec-txt">Personal</p>
-              </div>
-            </div>
+      <div className="site">
+        <header className="editorial-header">
+          <nav ref={navRef} className="editorial-nav" aria-label="Main">
+            <a
+              className="editorial-logo"
+              href="#heroSec"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick("heroSec");
+              }}
+            >
+              Mohit.K
+            </a>
+            <ul className="editorial-links">
+              <li>
+                <a
+                  href="#heroSec"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick("heroSec");
+                  }}
+                >
+                  Home
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#servicesSec"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick("servicesSec");
+                  }}
+                >
+                  Services
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#aboutSec"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick("aboutSec");
+                  }}
+                >
+                  About
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#experienceSec"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick("experienceSec");
+                  }}
+                >
+                  Experience
+                </a>
+              </li>
+            </ul>
+            <button
+              type="button"
+              className="editorial-contact"
+              onClick={() => handleNavClick("contactSec")}
+            >
+              Contact <span aria-hidden="true">↗</span>
+            </button>
+          </nav>
+        </header>
 
-            <div className="list flex-center">
-              <ul className="flex-center">
-                <li>
-                  <a onClick={() => handleNavClick('aboutSec')}>
-                    About <span className="line line1"></span>
-                    <span className="line line2"></span>
-                  </a>
-                </li>
-                <li>
-                  <a onClick={() => handleNavClick('experienceSec')}>
-                    Experience<span className="line line1"></span>
-                    <span className="line line2"></span>
-                  </a>
-                </li>
-                <li>
-                  <a onClick={() => handleNavClick('skillsSec')}>
-                    Skills<span className="line line1"></span>
-                    <span className="line line2"></span>
-                  </a>
-                </li>
-                <li>
-                  <a onClick={() => handleNavClick('projectsSec')}>
-                    Portfolio<span className="line line1"></span>
-                    <span className="line line2"></span>
-                  </a>
-                </li>
-                <li>
-                  <a onClick={() => handleNavClick('contactSec')}>
-                    Contact<span className="line line1"></span>
-                    <span className="line line2"></span>
-                  </a>
-                </li>
-              </ul>
+        <section id="heroSec" className="editorial-hero">
+          <h1 className="editorial-name">
+            <span>Mohit</span>
+            <span>Kumar</span>
+          </h1>
+          <div className="editorial-hero-meta">
+            <div>
+              <p className="label">Role</p>
+              <p>Software Engineer &amp; Full Stack Developer</p>
             </div>
-
-            <div className="contact">
-              <button>
-                <p><FaRegPaperPlane /></p>
-                <a onClick={() => handleNavClick('contactSec')}>Let's Talk</a>
-              </button>
+            <div>
+              <p className="label">Based in</p>
+              <p>Ranchi, India</p>
+            </div>
+            <div>
+              <p className="label">Availability</p>
+              <p>Working globally · Remote-friendly</p>
             </div>
           </div>
-        </div>
+          <p ref={helloRef} className="editorial-mission">
+            [A MERN and mobile developer who builds sharp interfaces, reliable
+            APIs, and products that blend design craft with production-grade code]
+          </p>
+          <div className="editorial-hero-image">
+            <img src={profile_pic} alt="Mohit Kumar" />
+          </div>
+        </section>
 
-        <div className="info">
-          <div className="info-left">
-            <p ref={helloRef}> Hello Welcome</p>
-            <div className="text first-text">I'm Mohit</div>
-            <div className="text sec-text">Web-Developer</div>
-            <div className="buttons">
-              <a className="btn" onClick={() => handleNavClick('contactSec')}>
-                <p><FiMail /></p>
-                Hire me
-              </a>
-              <button className="link">
-                <a onClick={() => handleNavClick('projectsSec')}>See portfolio</a>
-              </button>
-            </div>
-            <div className="about">
+        <section id="servicesSec" className="editorial-section">
+          <ul className="service-list">
+            {services.map((service) => (
+              <li key={service.id} className="service-row">
+                <span className="service-index">[{service.id}]</span>
+                <div className="service-body">
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </div>
+                <aside className="service-aside">
+                  <ul className="service-tags">
+                    {service.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  <span className="service-watermark" aria-hidden="true">
+                    {service.id}
+                  </span>
+                </aside>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="partnersSec" className="editorial-section">
+          <div className="partners-block">
+            <div className="editorial-section-head">
+              <h2>20+ technologies &amp; tools</h2>
               <p>
-                Passionate artist and MERN stack IOS, Android and Web developer.
-                Creating captivating interfaces and robust applications,
-                blending aesthetics and functionality. Committed to delivering
-                beautiful web experiences.
+                Stacks and platforms I use day to day — from React and React Native
+                to payment gateways, OpenAPI, and cloud services.
               </p>
             </div>
-
-            <div className="social">
-              <p>Follow me:</p>
-              <i>
-                <a href="https://www.instagram.com/montykumar5597/">
-                  {" "}
-                  <AiFillInstagram />
-                </a>
-              </i>
-              <i>
-                <a href="https://github.com/Mohit-kumar-saw">
-                  {" "}
-                  <AiFillGithub />
-                </a>
-              </i>
-              <i>
-                <a href="https://www.linkedin.com/in/mohit-kumar-83048422a/">
-                  <AiFillLinkedin />
-                </a>
-              </i>
+            <div className="partners-grid">
+              {partners.map((name) => (
+                <span key={name}>{name}</span>
+              ))}
             </div>
           </div>
+        </section>
 
-          <div className="info-img">
-            <img className="center" src={profile_pic} alt="" />
+        <section id="reviewsSec" className="editorial-section">
+          <div className="editorial-section-head">
+            <h2>Client feedback</h2>
+            <p>What collaborators say about working together on web and mobile products.</p>
           </div>
-
-          <div className="info-right">
-            <div className="numbers">
-              <h1>1+</h1>
-              <p>Years of experience</p>
-            </div>
-            <div className="numbers">
-              <h1>99%</h1>
-              <p>Success Rate</p>
-            </div>
-            <div className="numbers">
-              <h1>10+</h1>
-              <p>Happy Client</p>
-            </div>
-            <div className="numbers">
-              <h1>50+</h1>
-              <p>Projects Completed</p>
-            </div>
+          <div className="reviews-track">
+            {reviews.map((review) => (
+              <article key={review.name + review.role} className="review-card">
+                <q>{review.quote}</q>
+                <footer className="review-author">
+                  <strong>{review.name}</strong>
+                  <span>{review.role}</span>
+                </footer>
+              </article>
+            ))}
           </div>
-        </div>
+        </section>
+      </div>
 
+      <div className="container site-legacy">
         <section id="aboutSec" className="section">
-          <h1>What do I help</h1>
+          <h1>About</h1>
           <p>
             As an artist-turned-MERN stack web developer, I bring a unique
             perspective to the table. With my understanding of aesthetics and
@@ -297,7 +339,62 @@ const App = () => {
           <div className="experience-timeline">
             <div className="timeline-item" ref={cardRef}>
               <div className="timeline-dot"></div>
-              <div className="timeline-date">September 2024 - Present</div>
+              <div className="timeline-date">1 February 2026 - Present</div>
+              <div className="timeline-content">
+                <h3>Full Stack Developer</h3>
+                <h4>TripleDots</h4>
+                <p className="location">Ranchi, India</p>
+
+                <ul className="achievements">
+                  <li>
+                    <span className="bullet">•</span>
+                    Building production-ready Android and iOS applications alongside
+                    modern web products using current stack best practices
+                  </li>
+                  <li>
+                    <span className="bullet">•</span>
+                    Shipping end-to-end features across mobile and web — from API
+                    design and cloud deployment to polished client experiences
+                  </li>
+                  <li>
+                    <span className="bullet">•</span>
+                    Leveraging AWS for scalable hosting, services, and reliable
+                    production infrastructure
+                  </li>
+                  <li>
+                    <span className="bullet">•</span>
+                    Collaborating on product delivery with a focus on performance,
+                    maintainability, and release-ready quality
+                  </li>
+                </ul>
+
+                <div className="tech-stack">
+                  <div className="tech-item">
+                    <img
+                      src="https://cdn.worldvectorlogo.com/logos/react-native-1.svg"
+                      alt="React Native"
+                    />
+                    <span>React Native</span>
+                  </div>
+                  <div className="tech-item">
+                    <FaReact />
+                    <span>React</span>
+                  </div>
+                  <div className="tech-item">
+                    <img src="https://cdn.worldvectorlogo.com/logos/nodejs-icon.svg" alt="Node.js" />
+                    <span>Node.js</span>
+                  </div>
+                  <div className="tech-item">
+                    <img src="https://cdn.worldvectorlogo.com/logos/aws-2.svg" alt="AWS" />
+                    <span>AWS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="timeline-item" ref={cardRef2}>
+              <div className="timeline-dot"></div>
+              <div className="timeline-date">September 2024 - 11 November 2025</div>
               <div className="timeline-content">
                 <h3>Full Stack Developer</h3>
                 <h4>InkHub</h4>
@@ -343,7 +440,7 @@ const App = () => {
               </div>
             </div>
 
-            <div className="timeline-item" ref={cardRef2}>
+            <div className="timeline-item">
               <div className="timeline-dot"></div>
               <div className="timeline-date">March 2024 - May 2024</div>
               <div className="timeline-content">
@@ -446,6 +543,15 @@ const App = () => {
                   <span>React</span>
                 </div>
                 <div className="skill-item">
+                  <i className="reactnative">
+                    <img
+                      src="https://cdn.worldvectorlogo.com/logos/react-native-1.svg"
+                      alt="React Native"
+                    />
+                  </i>
+                  <span>React Native</span>
+                </div>
+                <div className="skill-item">
                   <i className="nextjs">
                     <img src="https://cdn.worldvectorlogo.com/logos/next-js.svg" alt="Next.js" />
                   </i>
@@ -516,6 +622,24 @@ const App = () => {
                     <img src="https://cdn.worldvectorlogo.com/logos/rest-63.svg" alt="REST API" />
                   </i>
                   <span>REST API</span>
+                </div>
+                <div className="skill-item">
+                  <i className="openapi">
+                    <img
+                      src="https://cdn.worldvectorlogo.com/logos/openapi-1.svg"
+                      alt="OpenAPI"
+                    />
+                  </i>
+                  <span>OpenAPI</span>
+                </div>
+                <div className="skill-item">
+                  <i className="payment">
+                    <img
+                      src="https://cdn.worldvectorlogo.com/logos/stripe-4.svg"
+                      alt="Payment Gateway"
+                    />
+                  </i>
+                  <span>Payment Gateway</span>
                 </div>
                 <div className="skill-item">
                   <i className="aws">
@@ -597,35 +721,6 @@ const App = () => {
                 
               </div>
             </div>
-          </div>
-        </section>
-
-        <section id="projectsSec" className="projects">
-          <div className="top">
-            <div className="heading">
-              {" "}
-              <h1>My recent projects</h1>
-            </div>
-           
-          </div>
-          <div className="project-card">
-            {data.map((project) => (
-              <div key={project.id} className="card-box">
-                <a 
-                  href={project.link} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="project-link"
-                >
-                  <img 
-                    id="project-img" 
-                    src={project.image} 
-                    alt={project.name} 
-                  />
-                  <p id="title">{project.name}</p>
-                </a>
-                </div>
-            ))}
           </div>
         </section>
 
@@ -724,12 +819,6 @@ const App = () => {
               <li>
                 <a onClick={() => handleNavClick('skillsSec')}>
                   Skills<span className="line line1"></span>
-                  <span className="line line2"></span>
-                </a>
-              </li>
-              <li>
-                <a onClick={() => handleNavClick('projectsSec')}>
-                  Portfolio<span className="line line1"></span>
                   <span className="line line2"></span>
                 </a>
               </li>
