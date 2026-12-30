@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./App.css";
@@ -8,16 +8,12 @@ import {
   AiFillLinkedin,
   AiFillHtml5,
 } from "react-icons/ai";
-import { DiNodejs } from "react-icons/di";
 import { FiMail } from "react-icons/fi";
 import { FaReact } from "react-icons/fa";
 import { BiLogoCss3, BiLogoJavascript } from "react-icons/bi";
-import { SiTailwindcss, SiMongodb } from "react-icons/si";
 import { services, partners, reviews } from "./data/editorial";
 import { data as projects } from "./data/project";
 import "./editorial.css";
-import { SiSocketdotio } from "react-icons/si";
-import { SiRedux } from "react-icons/si";
 
 import profile_pic from "./image/profile_pic.jpg";
 
