@@ -14,6 +14,7 @@ import { FaReact } from "react-icons/fa";
 import { BiLogoCss3, BiLogoJavascript } from "react-icons/bi";
 import { SiTailwindcss, SiMongodb } from "react-icons/si";
 import { services, partners, reviews } from "./data/editorial";
+import { data as projects } from "./data/project";
 import "./editorial.css";
 import { SiSocketdotio } from "react-icons/si";
 import { SiRedux } from "react-icons/si";
@@ -199,6 +200,17 @@ const App = () => {
               </li>
               <li>
                 <a
+                  href="#projectsSec"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick("projectsSec");
+                  }}
+                >
+                  Projects
+                </a>
+              </li>
+              <li>
+                <a
                   href="#aboutSec"
                   onClick={(e) => {
                     e.preventDefault();
@@ -231,30 +243,66 @@ const App = () => {
         </header>
 
         <section id="heroSec" className="editorial-hero">
-          <h1 className="editorial-name">
-            <span>Mohit</span>
-            <span>Kumar</span>
-          </h1>
-          <div className="editorial-hero-meta">
-            <div>
-              <p className="label">Role</p>
-              <p>Software Engineer &amp; Full Stack Developer</p>
+          <div className="hero-intro-grid">
+            <div className="hero-intro-copy">
+              <div className="hero-title-block">
+                <p className="hero-eyebrow">Full stack · Mobile · Cloud</p>
+                <h1 className="editorial-name">
+                  Mohit <span className="hero-name-muted">Kumar</span>
+                </h1>
+                <p className="hero-role">Software Engineer &amp; Full Stack Developer</p>
+              </div>
+
+              <ul className="hero-facts">
+                <li>
+                  <span>Based in</span>
+                  <strong>Ranchi, India</strong>
+                </li>
+                <li>
+                  <span>Building</span>
+                  <strong>Web &amp; mobile apps</strong>
+                </li>
+                <li>
+                  <span>Status</span>
+                  <strong className="hero-status">Open to opportunities</strong>
+                </li>
+              </ul>
+
+              <blockquote ref={helloRef} className="editorial-mission">
+                MERN and mobile developer who crafts sharp interfaces, reliable
+                APIs, and production-ready products for teams worldwide.
+              </blockquote>
+
+              <div className="hero-cta-row">
+                <button
+                  type="button"
+                  className="hero-cta hero-cta--primary"
+                  onClick={() => handleNavClick("contactSec")}
+                >
+                  Get in touch
+                </button>
+                <a
+                  className="hero-cta hero-cta--ghost"
+                  href="https://github.com/Mohit-kumar-saw"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+                <a
+                  className="hero-cta hero-cta--ghost"
+                  href="https://www.linkedin.com/in/mohit-kumar-83048422a/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
+                </a>
+              </div>
             </div>
-            <div>
-              <p className="label">Based in</p>
-              <p>Ranchi, India</p>
-            </div>
-            <div>
-              <p className="label">Availability</p>
-              <p>Working globally · Remote-friendly</p>
-            </div>
-          </div>
-          <p ref={helloRef} className="editorial-mission">
-            [A MERN and mobile developer who builds sharp interfaces, reliable
-            APIs, and products that blend design craft with production-grade code]
-          </p>
-          <div className="editorial-hero-image">
-            <img src={profile_pic} alt="Mohit Kumar" />
+
+            <figure className="editorial-hero-image">
+              <img src={profile_pic} alt="Mohit Kumar" />
+            </figure>
           </div>
         </section>
 
@@ -312,6 +360,65 @@ const App = () => {
                   <strong>{review.name}</strong>
                   <span>{review.role}</span>
                 </footer>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="projectsSec" className="editorial-section editorial-projects">
+          <div className="editorial-section-head">
+            <h2>Selected work</h2>
+            <p>Client websites and products built for real businesses.</p>
+          </div>
+          <div className="project-showcase">
+            {projects.map((project) => (
+              <article key={project.id} className="project-feature">
+                <div className="project-feature-media">
+                  <img src={project.image} alt={project.name} />
+                </div>
+                <div className="project-feature-body">
+                  <p className="project-feature-tag">{project.category}</p>
+                  <h3>{project.name}</h3>
+                  <p className="project-feature-desc">{project.description}</p>
+                  <div className="project-feature-actions">
+                    {project.link ? (
+                      <a
+                        className="project-feature-cta"
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Visit website <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : null}
+                    {project.storeLinks?.map((store) => (
+                      <a
+                        key={store.url}
+                        className="project-feature-cta project-feature-cta--secondary"
+                        href={store.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {store.label} <span aria-hidden="true">↗</span>
+                      </a>
+                    ))}
+                    {project.playStoreLink ? (
+                      <a
+                        className="project-feature-cta project-feature-cta--secondary"
+                        href={project.playStoreLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Google Play <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : null}
+                    {!project.link &&
+                    !project.playStoreLink &&
+                    !project.storeLinks?.length ? (
+                      <span className="project-feature-note">Client project · 2026</span>
+                    ) : null}
+                  </div>
+                </div>
               </article>
             ))}
           </div>
@@ -731,10 +838,9 @@ const App = () => {
           <div className="map-bottom">
             <div className="map-left">
               <iframe
+                className="map-embed"
+                title="Office location on Google Maps"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.8459883963124!2d85.79996237475642!3d22.547441333893097!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a1e27c9bffbed5f%3A0xb127c8921e6b014c!2sGandhi%20Tola!5e0!3m2!1sen!2sin!4v1699763536699!5m2!1sen!2sin"
-                width="550"
-                height="400"
-                style={{ marginRight: "10px" }}
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -819,6 +925,12 @@ const App = () => {
               <li>
                 <a onClick={() => handleNavClick('skillsSec')}>
                   Skills<span className="line line1"></span>
+                  <span className="line line2"></span>
+                </a>
+              </li>
+              <li>
+                <a onClick={() => handleNavClick('projectsSec')}>
+                  Projects<span className="line line1"></span>
                   <span className="line line2"></span>
                 </a>
               </li>
